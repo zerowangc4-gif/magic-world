@@ -1,0 +1,3 @@
+{"id": "ledger-0001", "kind": "external-cost", "amount_minor": -1200, "currency": "CNY", "verified": true, "evidence": "DEMO-ONLY-INVOICE-0001 (fictional example; 虚构示例，非真实凭证)", "description": "DEMO ONLY 虚构示例：演示用云资源成本（非真实支出）", "created_at": "2026-12-31T00:00:34Z"}
+{"id": "ledger-0002", "kind": "external-revenue", "amount_minor": 25000, "currency": "CNY", "verified": false, "evidence": "", "description": "DEMO ONLY 虚构示例：预测/未成交订单（无真实客户、无到账）", "created_at": "2026-12-31T00:00:34Z"}
+{"id": "ledger-0003", "kind": "internal-credit", "amount_minor": 700, "currency": "CREDIT", "verified": true, "evidence": "DEMO-ONLY-CREDIT-GRANT-0001 (fictional internal credit; 虚构示例，非真实积分发放记录)", "description": "DEMO ONLY 虚构示例：内部积分（不是钱，不计入外部收入）", "created_at": "2026-12-31T00:00:34Z"}

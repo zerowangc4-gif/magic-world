@@ -1,0 +1,22 @@
+{
+  "name": "resource-honest-ledger",
+  "version": "0.1.0",
+  "description": "真实资源监控与诚实账本的记录方法，用于区分已核实外部收入、未核实款项、预测收入与内部积分，防止伪造余额、交易和成本数据",
+  "triggers": [
+    "资源审计",
+    "记录费用",
+    "收入汇总",
+    "账本对账",
+    "生成财务陈述",
+    "发现账实不符",
+    "接入新的账单来源"
+  ],
+  "permissions": [
+    "read:runtime-metrics",
+    "read:ledger",
+    "write:ledger",
+    "execute:read-only-measurement"
+  ],
+  "risk": "low",
+  "entry": "SKILL.md"
+}

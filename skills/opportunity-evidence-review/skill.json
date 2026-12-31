@@ -1,0 +1,21 @@
+{
+  "name": "opportunity-evidence-review",
+  "version": "0.1.0",
+  "description": "机会发现与证据审查流程，用证据分级、ICE 与价值成本评分、头号风险假设、最小验证和击杀标准，筛出值得做且合规的机会",
+  "triggers": [
+    "机会评估",
+    "是否值得做",
+    "ICE 评分",
+    "证据审查",
+    "需求验证",
+    "继续还是放弃",
+    "合规与权限检查"
+  ],
+  "permissions": [
+    "read:public-sources",
+    "read:workspace",
+    "write:workspace-records"
+  ],
+  "risk": "low",
+  "entry": "SKILL.md"
+}

@@ -1,0 +1,151 @@
+# ============================================================================
+# DEMO — 真实运行输出（全部为虚构示例，不是实测收入/成本）
+# 运行命令：python scripts/demo_ledger.py
+# 运行时间（UTC）：2026-12-31T00:00:40Z 起（Asia/Shanghai：2026-12-31 08:00；tick 于 00:00:41Z 完成）
+# 运行环境：Windows 11（10.0.26300），Python 3.14.7
+# 退出码：0；stderr：空；原始 UTF-8 输出 11,193 字节（含 CRLF 换行）
+# 脱敏说明：为保护本机账户信息，下面仅把用户主目录前缀替换为 <USER_HOME>、本机临时目录前缀替换为 <TEMP>、
+#           工作区会话目录名替换为 <WORKSPACE-SLUG>，并以 LF 换行保存；其余内容与运行输出一致。
+# 说明：临时路径与时间戳每次运行会变化；以下数据均为虚构 DEMO（Token 章节仅显示隔离世界的“不可用/未测得”）。
+#       全部账目与金额均为虚构 DEMO，不代表真实交易、客户、余额或收入。
+# ============================================================================
+
+==============================================================================
+Magic Agent Ledger — 隔离环境诚实分账演示（全部数据为虚构 DEMO）
+==============================================================================
+【重要声明】本演示全部数据为虚构示例，不代表真实交易、客户、余额或收入。
+
+【隔离说明】
+- 本次隔离世界根目录：<TEMP>\magic-ledger-demo-s5bf0mjr
+- 由系统临时目录创建，名称前缀为 magic-ledger-demo-；未把真实仓库根目录或真实 var/ 作为世界目录。
+- 所有业务操作都通过现有 scripts/mw.py --home <临时目录> 真实执行；本脚本不复制账本规则。
+- 不联网、不注册账户、不联系任何人、不发起资金交易、不使用任何密钥或外部凭证。
+
+【前置检查】复用现有 magic_world.ledger.is_placeholder_evidence：
+- 虚构成本凭证：非占位（False）→ 不会被占位规则拒绝。文本：DEMO-ONLY-INVOICE-0001 (fictional example; 虚构示例，非真实凭证)
+- 虚构内部积分凭证：非占位（False）→ 不会被占位规则拒绝。文本：DEMO-ONLY-CREDIT-GRANT-0001 (fictional internal credit; 虚构示例，非真实积分发放记录)
+  说明：占位检查只拒绝空值/占位词；工具不能核实凭证真伪，真实账本不得使用虚构凭证。
+
+【步骤 1】初始化隔离世界：init
+  $ python scripts/mw.py --home <demo-home> init
+  退出码：0
+世界已初始化：<TEMP>\magic-ledger-demo-s5bf0mjr（schema_version=1，cycle=0）
+状态文件：<TEMP>\magic-ledger-demo-s5bf0mjr\var\world.json
+提示：运行 `magic-world tick` 进行首次资源审计、任务选择与状态刷新。
+
+【步骤 2】登记一个明确标注 DEMO 的本地 Agent（仅本地花名册，不代表真实外部身份）
+  $ python scripts/mw.py --home <demo-home> agent add --name 'DEMO-Agent（虚构示例）' --role 'demo-bookkeeper（虚构演示角色）' --capabilities local-ledger-demo,honest-reporting
+  退出码：0
+已在本地花名册登记 agent-0001：DEMO-Agent（虚构示例） — demo-bookkeeper（虚构演示角色）
+说明：仅本地登记，不代表创建了任何真实外部身份或账户。
+
+【步骤 3】尝试把无凭证 external-revenue 记为 verified（预期被真实规则拒绝）
+  虚构金额：CNY 500.00；--verified 且不提供 --evidence。
+  $ python scripts/mw.py --home <demo-home> ledger add --kind external-revenue --amount-minor 50000 --currency CNY --verified --description 'DEMO ONLY 虚构示例：无凭证收入尝试（应被拒绝，不写入）'
+  退出码：1（预期非零）
+  [stderr] 错误：verified=true 必须提供非空、非占位的 evidence 凭证
+  说明：上面的 stderr 即真实拒绝原因；退出码 1（非零）。
+  $ python scripts/mw.py --home <demo-home> ledger summary --json
+  退出码：0
+  检查：被拒后账本分录数仍为 0，未写入任何数据；演示继续。
+
+【步骤 4】写入三笔明确标注虚构的 DEMO 分录
+  4.1 verified external-cost（凭证为虚构示例；实际写入成功证明占位检查未误拒）
+  $ python scripts/mw.py --home <demo-home> ledger add --kind external-cost --amount-minor -1200 --currency CNY --verified --description 'DEMO ONLY 虚构示例：演示用云资源成本（非真实支出）' --evidence 'DEMO-ONLY-INVOICE-0001 (fictional example; 虚构示例，非真实凭证)'
+  退出码：0
+已记账 ledger-0001：external-cost CNY -12.00（已验证）
+  4.2 未验证/预测 external-revenue（无真实客户、无到账；不标记 verified、不提供凭证）
+  $ python scripts/mw.py --home <demo-home> ledger add --kind external-revenue --amount-minor 25000 --currency CNY --description 'DEMO ONLY 虚构示例：预测/未成交订单（无真实客户、无到账）'
+  退出码：0
+已记账 ledger-0002：external-revenue CNY 250.00（未验证）
+提示：未验证收入仅进入“未验证/预测外部收入”，不计入已验证外部收入。
+  4.3 internal-credit（仅 CREDIT；即使带虚构凭证并标记 verified，也不得计入外部收入）
+  $ python scripts/mw.py --home <demo-home> ledger add --kind internal-credit --amount-minor 700 --currency CREDIT --verified --description 'DEMO ONLY 虚构示例：内部积分（不是钱，不计入外部收入）' --evidence 'DEMO-ONLY-CREDIT-GRANT-0001 (fictional internal credit; 虚构示例，非真实积分发放记录)'
+  退出码：0
+已记账 ledger-0003：internal-credit 700 CREDIT（已验证）
+提示：内部积分（CREDIT）绝不计入外部收入。
+  $ python scripts/mw.py --home <demo-home> ledger list --json
+  退出码：0
+  已写入的演示分录（来自 ledger list --json 的真实输出）：
+  - ledger-0001 | external-cost | CNY -12.00 | verified=True
+    说明：DEMO ONLY 虚构示例：演示用云资源成本（非真实支出）
+    凭证：DEMO-ONLY-INVOICE-0001 (fictional example; 虚构示例，非真实凭证)
+  - ledger-0002 | external-revenue | CNY 250.00 | verified=False
+    说明：DEMO ONLY 虚构示例：预测/未成交订单（无真实客户、无到账）
+    凭证：（空；未验证/预测分录不要求凭证）
+  - ledger-0003 | internal-credit | 700 CREDIT | verified=True
+    说明：DEMO ONLY 虚构示例：内部积分（不是钱，不计入外部收入）
+    凭证：DEMO-ONLY-CREDIT-GRANT-0001 (fictional internal credit; 虚构示例，非真实积分发放记录)
+
+【步骤 5】运行账本摘要 ledger summary，并断言诚实分账结果
+  $ python scripts/mw.py --home <demo-home> ledger summary
+  退出码：0
+账本摘要（诚实账本）：
+- 已验证外部收入：尚未验证任何外部收入（0）。
+- 未验证/预测外部收入：CNY 250.00（1 笔）。
+- 已验证外部成本：CNY -12.00（1 笔）。
+- 未验证/预测外部成本：无。
+- 内部积分（CREDIT，不计入外部收入）：700 CREDIT（1 笔）。
+- 说明：内部积分（CREDIT）绝不计入外部收入；未验证/预测的外部收入与已验证外部收入严格分开。
+  $ python scripts/mw.py --home <demo-home> ledger summary --json
+  退出码：0
+  自动断言（均来自 ledger summary --json 的真实结果）：
+    [OK] verified_external_revenue = []（已验证外部收入为 0）
+    [OK] has_verified_external_revenue = False
+    [OK] 未验证/预测外部收入单列 = CNY 250.00（1 笔）
+    [OK] 已验证外部成本单列 = CNY -12.00（1 笔）
+    [OK] 内部积分单列 = 700 CREDIT（1 笔）
+    [OK] entry_count = 3；内部积分未进入任何外部收入分桶
+
+【步骤 6】在隔离世界中运行一轮 tick（资源审计、任务选择、报告；不触碰真实世界）
+  $ python scripts/mw.py --home <demo-home> tick
+  退出码：0
+Tick 第 1 轮完成（UTC 2026-12-31T00:00:41Z）
+- 资源：CPU 20 逻辑核；内存 可用 16.30 GiB / 总量 31.83 GiB；磁盘 可用 383.47 GiB / 总量 498.99 GiB；工作区 2767 字节
+- 真实模型 Token 用量（只读；自世界创建以来）：
+  - 范围：自世界创建以来（since 2026-12-31T00:00:41Z）；会话目录 <USER_HOME>\.dsh\sessions\--<WORKSPACE-SLUG>--；会话文件 0 个（已读 0，失败 0；plain 0，zstd 0）；事件计入 0 条
+  - 状态：不可用（DSH 工作区会话目录不存在：<USER_HOME>\.dsh\sessions\--<WORKSPACE-SLUG>--（不会扫描其他项目））
+  - Token：本次未测得（JSON 中 tokens 为 0 仅表示未采集，绝不代表真实消耗为 0）
+  - 去重与过滤：同文件按 id→seq→行号去重，跳过重复 0 条；非法 usage 0 条；早于 since 被过滤 0 条；时间未知但计入 0 条；错误 0 条
+  - 事件时间范围（UTC，仅可解析时间的事件）：最早 未知；最晚 未知
+  - 完整性：不可用（未完成审计）
+  - 说明：尚未接入计费单价，无法换算货币成本；Token 用量不等于货币成本。
+- 收入事实（诚实账本）：
+  - 已验证外部收入：尚未验证任何外部收入（0）。
+  - 未验证/预测外部收入：CNY 250.00（1 笔）。
+  - 已验证外部成本：CNY -12.00（1 笔）。
+  - 未验证/预测外部成本：无。
+  - 内部积分（CREDIT，不计入外部收入）：700 CREDIT（1 笔）。
+- 被选任务：task-0001（优先级 60，状态 open）：验证真实收入渠道并写明授权门槛
+- 本轮新建维护任务：task-0001（验证真实收入渠道并写明授权门槛）
+- 阻塞/待授权：当前没有状态为 blocked 或因策略门槛被跳过的任务。
+- 报告：var/reports/tick-20261231T000041Z-cycle-0001.md
+- 下一步：NEXT_ACTION.md
+- 状态区块：STATE.md 不存在，已写入 <TEMP>\magic-ledger-demo-s5bf0mjr\var\state_block.md
+  $ python scripts/mw.py --home <demo-home> ledger summary --json
+  退出码：0
+  说明：最新核心在 tick 中附带真实模型 Token 用量（只读；自世界创建以来）。本演示的隔离世界没有对应的 DSH 会话日志，因此显示“不可用/本次未测得”；tokens 为 0 仅表示未采集，不代表真实消耗为 0；只统计 Token，不换算成金额。
+  检查：报告已生成（var/reports/tick-20261231T000041Z-cycle-0001.md）；NEXT_ACTION.md 已生成；tick 前后账本摘要完全一致。
+
+【步骤 7】全量校验隔离世界：validate
+  $ python scripts/mw.py --home <demo-home> validate
+  退出码：0
+校验通过：机会 0、任务 1、Agent 1、账本分录 3。
+
+==============================================================================
+【诚实分账结论】（来自本次隔离世界的真实运行）
+- 已验证外部收入（verified_external_revenue）：0 / 空；has_verified_external_revenue=False。
+- 未验证/预测外部收入：CNY 250.00（1 笔）—— 单列，不计入已验证收入。
+- 已验证外部成本：CNY -12.00（1 笔）—— 单列，仅演示虚构支出。
+- 内部积分（CREDIT）：700 CREDIT（1 笔）—— 单列；即使标 verified，也绝不计入外部收入。
+- 无凭证 verified external-revenue 尝试：退出码 1，被拒绝且未写入（拒绝后 entry_count=0）。
+- tick 退出码：0（cycle=1）；validate 退出码：0（校验通过）。
+
+边界提醒：verified 只是本地自填标记 + 占位检查，工具不会核验凭证真伪；
+本演示只在隔离临时世界中用明确标注 DEMO 的虚构凭证演示规则，请勿用于真实账本。
+
+******************************************************************************
+* 本演示全部数据为虚构示例，不代表真实交易、客户、余额或收入
+******************************************************************************
+
+【清理】隔离演示目录已自动删除；本次演示未把真实仓库 var/ 作为世界目录。

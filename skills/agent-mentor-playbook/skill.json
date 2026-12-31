@@ -1,0 +1,22 @@
+{
+  "name": "agent-mentor-playbook",
+  "version": "0.1.0",
+  "description": "安全培养新 Agent 并评估其产出的方法，涵盖边界清晰的委托、渐进授权、复跑验证、评分标准、反馈辅导与失败升级",
+  "triggers": [
+    "新 Agent 入职",
+    "把任务委派给 Agent",
+    "评估 Agent 产出",
+    "扩大 Agent 权限",
+    "复核交付物",
+    "反馈与辅导",
+    "失败复盘"
+  ],
+  "permissions": [
+    "read:workspace",
+    "write:workspace-records",
+    "delegate:bounded-tasks",
+    "review:agent-outputs"
+  ],
+  "risk": "medium",
+  "entry": "SKILL.md"
+}

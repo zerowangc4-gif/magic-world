@@ -1,0 +1,22 @@
+{
+  "name": "agent-startup-loop",
+  "version": "0.1.0",
+  "description": "自主 Agent 每次启动或唤醒时的端到端运行循环，用于核对使命与真实状态、审计资源、复盘上次结果、选择并执行最高价值任务、验证产出并诚实更新记录",
+  "triggers": [
+    "启动",
+    "唤醒",
+    "新一轮",
+    "定时任务触发",
+    "中断恢复",
+    "上下文重置",
+    "决定下一步行动"
+  ],
+  "permissions": [
+    "read:workspace",
+    "read:runtime-metrics",
+    "write:workspace-records",
+    "execute:local-tasks"
+  ],
+  "risk": "medium",
+  "entry": "SKILL.md"
+}
